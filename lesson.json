@@ -1,0 +1,523 @@
+{
+  "_readme": "ALL words, examples and accepted answers live in this file. Write fractions as {top/bottom}. Wrap ==text== to make the tutor 'point' (highlight) at it. Use \\n for a new line.",
+
+  "ui": {
+    "tutorName": "Koala",
+    "welcomeTitle": "Hi, I'm Koala",
+    "welcomeSub": "I will be your tutor.",
+    "welcomeButton": "Let's get started",
+    "topicTitle": "What would you like to learn?",
+    "gradeTitle": "At what grade?",
+    "gradeNote": "For each grade, we start with the basics.",
+    "startLesson": "Start lesson",
+    "next": "Next",
+    "skip": "Skip to the worked example",
+    "check": "Check",
+    "hint": "Hint",
+    "showMe": "Show me",
+    "continue": "Continue",
+    "quiet": "Take your time. Tap Hint if you get stuck.",
+    "tryFirst": "Try first. A hint unlocks if you get it wrong.",
+    "needNudge": "Need a nudge? Tap Hint.",
+    "stuck": "Still stuck? Tap Show me and I'll do this line with you.",
+    "emptyNumber": "Type a number first, then tap Check.",
+    "emptyFraction": "Fill in both boxes (top and bottom) first, then tap Check.",
+    "zeroBottom": "The bottom of a fraction can't be 0. Try another number.",
+    "defaultWrong": "Have another look, or tap Hint.",
+    "notQuite": "Not quite.",
+    "hintLabel": "Hint:",
+    "workOut": "Work out",
+    "methodTitle": "The method",
+    "previousLine": "Previous line",
+    "nextLine": "Next line",
+    "myTurn": "My turn",
+    "stages": ["1 · Explain", "2 · Watch", "3 · Try together", "4 · On your own"]
+  },
+
+  "topics": [
+    { "id": "fractions", "label": "Fractions" },
+    { "id": "equations", "label": "Equations (coming soon)", "disabled": true }
+  ],
+
+  "grades": ["Grade 8", "Grade 9", "Grade 10", "Grade 11"],
+
+  "lesson": {
+    "title": "Fractions · Lesson 1",
+    "intro": "In today's lesson, we will be adding fractions.",
+    "methodNames": ["Common denominator", "Convert", "Add the tops", "Simplify"],
+
+    "explain": [
+      {
+        "type": "info",
+        "title": "The goal",
+        "blocks": [
+          { "text": "Add two fractions with different bottoms, like {2/3} + {1/4}, and get the right answer." }
+        ],
+        "say": "Most people get this wrong at first, so it's a great skill to learn."
+      },
+
+      {
+        "type": "info",
+        "title": "What fraction is shaded?",
+        "diagram": { "type": "pie", "parts": 4, "shaded": 3 },
+        "reveal": true,
+        "blocks": [
+          {
+            "text": "The top number is the numerator. It counts the parts that are shaded: 3.",
+            "say": "Think of a pizza cut into 4 equal slices: each slice is a quarter. 3 of them is three quarters."
+          },
+          {
+            "text": "The bottom number is the denominator. It counts all the equal parts: 4. So this is {3/4}.",
+            "say": "So a fraction is just: how many parts we have, over how many equal parts there are in total."
+          }
+        ]
+      },
+
+      {
+        "type": "work",
+        "title": "Your turn: what fraction is shaded?",
+        "intro": "Count the parts. Write the fraction next to the shape.",
+        "problems": [
+          {
+            "diagram": { "type": "pie", "parts": 5, "shaded": 2 },
+            "steps": [
+              {
+                "input": "fraction",
+                "prefix": "=",
+                "answers": [ { "top": 2, "bottom": 5 } ],
+                "correct": "Yes! 2 shaded parts out of 5 equal parts: {2/5}.",
+                "wrong": [
+                  { "top": 5, "bottom": 2, "say": "Right numbers, wrong way round. The top counts the shaded parts and the bottom counts all the parts." },
+                  { "top": 3, "bottom": 5, "say": "3 is how many parts are NOT shaded. The top number counts the shaded ones (the ones with a dot)." },
+                  { "top": 2, "bottom": 3, "say": "The bottom counts all the equal parts, shaded and not shaded together." }
+                ],
+                "wrongDefault": "Count every part for the bottom, then only the shaded parts for the top.",
+                "hints": [
+                  "Count every part in the circle first. That number goes on the bottom.",
+                  "Now count only the shaded parts (the ones with a dot). That number goes on the top."
+                ],
+                "reveal": "There are 5 equal parts and 2 of them are shaded, so it's {2/5}."
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "type": "info",
+        "title": "Start with equal parts",
+        "diagram": { "type": "pies", "items": [ { "parts": 3, "shaded": 2 }, { "parts": 4, "shaded": 1 } ] },
+        "blocks": [
+          { "text": "You can only add pieces that are the same size. Thirds and quarters are different sizes, so {2/3} + {1/4} is not {3/7}." }
+        ],
+        "say": "Imagine 2 big slices and 1 small slice. You can't call that '3 of anything' because the slices aren't the same size."
+      },
+
+      {
+        "type": "info",
+        "title": "When the bottoms match",
+        "reveal": true,
+        "blocks": [
+          {
+            "text": "Say we have {1/2} + {3/2}. We can add the numerators (the numbers on top) straight away, because the denominators (the numbers on the bottom) are the same.",
+            "say": "Same bottoms means same-sized slices, so all we need to do is count the slices."
+          },
+          {
+            "math": "{1/2} + {3/2} = {1 + 3/2} = {4/2}",
+            "say": "1 half plus 3 halves is 4 halves. (That's the same as 2 whole ones, but let's not worry about that yet.)"
+          }
+        ]
+      },
+
+      {
+        "type": "info",
+        "title": "What if the bottoms are different?",
+        "blocks": [
+          { "math": "{4/3} + {7/2} = ?" },
+          { "text": "When the denominators are different, we first change both fractions so the bottoms match. To do that, we need to find the LCD." }
+        ],
+        "say": "Well then, we have to find the LCD to make the bottoms the same."
+      },
+
+      {
+        "type": "choice",
+        "title": "Do you know what the LCD is?",
+        "say": "Be honest, there's no wrong answer here.",
+        "options": [
+          { "label": "Yes", "say": "Great, let's carry on." },
+          {
+            "label": "No",
+            "say": "No problem. The LCD is the lowest number you can find that is still a multiple of both bottoms. For 2 and 3 it's 6, because 6 is the first number in both times tables.",
+            "reveal": [
+              { "text": "LCD stands for lowest common denominator. It's the least common multiple (LCM) of the bottom numbers: the smallest number that both of them go into." },
+              { "text": "Example: the bottoms are 2 and 3." },
+              { "math": "Multiples of 2: 2, 4, ==6==, 8, 10\nMultiples of 3: 3, ==6==, 9, 12" },
+              { "text": "The smallest number in both lists is 6, so the LCD of 2 and 3 is 6." }
+            ]
+          }
+        ]
+      },
+
+      {
+        "type": "method",
+        "title": "The method",
+        "intro": "Change both fractions so the pieces match.",
+        "say": "There are four steps, and we use them every single time.",
+        "items": [
+          {
+            "text": "1. Find a common denominator.",
+            "say": "Find a number that both bottoms go into. The smallest one is the easiest to work with."
+          },
+          {
+            "text": "2. Rewrite both fractions.",
+            "say": "Give each fraction the new bottom. Multiply the top and the bottom by the same number, so the fraction keeps its value."
+          },
+          {
+            "text": "3. Add the tops and keep the bottom.",
+            "say": "Only the tops count how many slices you have, so only the tops get added. Remember: we never add the bottom numbers. The bottom only names the slice size."
+          },
+          {
+            "text": "4. Simplify if you can.",
+            "say": "Simplifying means using the biggest slices possible for the same amount."
+          }
+        ]
+      }
+    ],
+
+    "watch": {
+      "title": "Watch me do one",
+      "lines": [
+        {
+          "math": "{2/3} + {1/4}",
+          "say": "The slices are different sizes: thirds are bigger than quarters. We need to cut them into matching slices first."
+        },
+        {
+          "math": "Common denominator: 12",
+          "detail": "Multiples of 3: 3, 6, 9, ==12==\nMultiples of 4: 4, 8, ==12==",
+          "method": 0,
+          "say": "List the multiples of each bottom. The first number in both lists is 12, so 12 is our common denominator."
+        },
+        {
+          "math": "{2/3} = {2×4/3×4} = {8/12}",
+          "method": 1,
+          "say": "To turn thirds into twelfths, multiply the bottom by 4 (3 × 4 = 12). Do the same to the top so the value doesn't change: 2 × 4 = 8."
+        },
+        {
+          "math": "{1/4} = {1×3/4×3} = {3/12}",
+          "method": 1,
+          "say": "Same idea for quarters: 4 × 3 = 12, so we multiply the top and the bottom by 3. That gives 3 twelfths."
+        },
+        {
+          "math": "{8/12} + {3/12} = {11/12}",
+          "method": 2,
+          "say": "Now all the slices are twelfths, so we just count them: 8 slices + 3 slices = 11 slices."
+        },
+        {
+          "math": "Answer: {11/12}",
+          "method": 3,
+          "ask": {
+            "say": "Your turn to decide: can {11/12} be simplified?",
+            "options": [
+              {
+                "label": "Yes",
+                "correct": false,
+                "say": "Good instinct to check. Let's test it: 11 only divides by 1 and 11, and 11 doesn't go into 12. They share no common factor, so it can't be simplified."
+              },
+              {
+                "label": "No",
+                "correct": true,
+                "say": "Let's check: 11 only divides by 1 and 11, and 11 doesn't go into 12. They share no common factor, so it can't be simplified."
+              }
+            ]
+          }
+        }
+      ]
+    },
+
+    "together": {
+      "intro": "Your turn, with me alongside. Add {1/2} + {1/3}, one line at a time.",
+      "problems": [
+        {
+          "problem": "{1/2} + {1/3}",
+          "steps": [
+            {
+              "input": "number",
+              "method": 0,
+              "kicker": "Find the LCD",
+              "prompt": "Find a common denominator.",
+              "answers": [6],
+              "record": "LCD = 6",
+              "correct": "Right. 6 is the smallest common denominator.",
+              "wrong": [
+                { "value": 5, "say": "Adding the bottoms (2 + 3 = 5) doesn't work. We need a number that both 2 and 3 go into." },
+                { "multipleOf": 6, "say": "Both 2 and 3 go into that number, so it does work! But we want the smallest one. Which smaller number do both 2 and 3 go into?" }
+              ],
+              "wrongDefault": "Both 2 and 3 need to go into the number you pick.",
+              "hints": [
+                "Write the multiples of 2 (2, 4, 6, 8...) and the multiples of 3 (3, 6, 9...). Which number is in both lists?",
+                "Look for the first number that appears in both lists. That's the smallest one."
+              ],
+              "reveal": "The multiples of 2 are 2, 4, 6... and the multiples of 3 are 3, 6... The first match is 6, so the common denominator is 6."
+            },
+            {
+              "input": "fraction",
+              "method": 1,
+              "say": "Now we rewrite each fraction so its bottom is 6.",
+              "kicker": "Common denominator: 6",
+              "prompt": "Rewrite {1/2} using your common denominator.",
+              "prefix": "=",
+              "answers": [ { "top": 3, "bottom": 6 } ],
+              "record": "{1/2} = {3/6}",
+              "correct": "Right. 2 × 3 = 6, so the top gets multiplied by 3 too: 1 × 3 = 3. So {1/2} = {3/6}.",
+              "wrong": [
+                { "top": 1, "bottom": 6, "say": "The bottom was multiplied by 3 (2 × 3 = 6), but the top needs the same treatment. Otherwise the fraction changes its value." }
+              ],
+              "equivalentSay": "That has the same value as {1/2}, but we need the bottom to be 6 so it matches the other fraction.",
+              "wrongDefault": "What do you multiply 2 by to get 6? Do the same to the top.",
+              "hints": [
+                "What do you multiply 2 by to get 6?",
+                "You multiply the bottom by 3, so multiply the top by 3 as well. What's 1 × 3?"
+              ],
+              "reveal": "2 × 3 = 6 and 1 × 3 = 3, so {1/2} = {3/6}."
+            },
+            {
+              "input": "fraction",
+              "method": 1,
+              "say": "Same again for the other fraction.",
+              "kicker": "Common denominator: 6",
+              "prompt": "Rewrite {1/3} using your common denominator.",
+              "prefix": "=",
+              "answers": [ { "top": 2, "bottom": 6 } ],
+              "record": "{1/3} = {2/6}",
+              "correct": "Right. 3 × 2 = 6, so the top gets multiplied by 2 too: 1 × 2 = 2. So {1/3} = {2/6}.",
+              "wrong": [
+                { "top": 1, "bottom": 6, "say": "The bottom was multiplied by 2 (3 × 2 = 6), but the top needs the same treatment. Otherwise the fraction changes its value." }
+              ],
+              "equivalentSay": "That has the same value as {1/3}, but we need the bottom to be 6 so it matches the other fraction.",
+              "wrongDefault": "What do you multiply 3 by to get 6? Do the same to the top.",
+              "hints": [
+                "What do you multiply 3 by to get 6?",
+                "You multiply the bottom by 2, so multiply the top by 2 as well. What's 1 × 2?"
+              ],
+              "reveal": "3 × 2 = 6 and 1 × 2 = 2, so {1/3} = {2/6}."
+            },
+            {
+              "input": "fraction",
+              "method": 2,
+              "say": "Both fractions now have the same bottom, so we can add the tops and keep the bottom.",
+              "kicker": "Add the tops",
+              "prompt": "Add the fractions.",
+              "prefix": "{3/6} + {2/6} =",
+              "answers": [ { "top": 5, "bottom": 6 } ],
+              "record": "{3/6} + {2/6} = {5/6}",
+              "correct": "Yes! Add the tops: 3 + 2 = 5. The bottom stays 6. So {3/6} + {2/6} = {5/6}.",
+              "wrong": [
+                { "top": 5, "bottom": 12, "say": "We only add the tops. The bottom stays 6, because the slices are still sixths." }
+              ],
+              "equivalentSay": "That has the same value, but let's keep it simple: add the two tops, and keep the bottom as 6.",
+              "wrongDefault": "Add the two tops, and keep the bottom the same.",
+              "hints": [
+                "The bottoms match, so just add the two tops.",
+                "3 + 2 = ? Then keep the bottom as 6."
+              ],
+              "reveal": "3 + 2 = 5, and the bottom stays 6. So the answer is {5/6}."
+            }
+          ],
+          "outro": "Nice work. You found the common denominator, rewrote both fractions, then added the tops. {5/6} can't be simplified (5 and 6 share no common factor), so that's the final answer."
+        }
+      ]
+    },
+
+    "solo": {
+      "intro": "Now it's all yours: same four steps, new fractions. I'll stay quiet unless you ask for a hint.",
+      "anotherIntro": "Another one. Same four steps. You've got this.",
+      "problems": [
+        {
+          "problem": "{3/10} + {1/5}",
+          "steps": [
+            {
+              "input": "number",
+              "method": 0,
+              "kicker": "Find the LCD",
+              "prompt": "Find a common denominator.",
+              "answers": [10],
+              "record": "LCD = 10",
+              "correct": "Right. 10 is the smallest number that both 10 and 5 go into.",
+              "wrong": [
+                { "value": 15, "say": "Adding the bottoms (10 + 5) doesn't work. We need a number that both 10 and 5 go into." },
+                { "multipleOf": 10, "say": "Both bottoms go into that number, so it works. But there's a smaller one. Try a smaller number." }
+              ],
+              "wrongDefault": "Both 10 and 5 need to go into the number you pick.",
+              "hints": [
+                "Does 5 go into 10? If it does, you may not need a bigger number.",
+                "5 × 2 = 10, so 5 goes into 10. And 10 goes into itself. What does that tell you about the smallest number?"
+              ],
+              "reveal": "5 × 2 = 10, so 10 is already a multiple of 5. The smallest number both go into is 10."
+            },
+            {
+              "input": "fraction",
+              "method": 1,
+              "kicker": "Common denominator: 10",
+              "prompt": "Rewrite {1/5} using your common denominator. ({3/10} already has it, so leave that one.)",
+              "prefix": "=",
+              "answers": [ { "top": 2, "bottom": 10 } ],
+              "record": "{1/5} = {2/10}",
+              "correct": "Right. 5 × 2 = 10 and 1 × 2 = 2, so {1/5} = {2/10}.",
+              "wrong": [
+                { "top": 1, "bottom": 10, "say": "The bottom was multiplied by 2, but the top needs the same treatment. Otherwise the value changes." }
+              ],
+              "equivalentSay": "That has the same value as {1/5}, but we need the bottom to be 10.",
+              "wrongDefault": "What do you multiply 5 by to get 10? Do the same to the top.",
+              "hints": [
+                "What do you multiply 5 by to get 10?",
+                "Multiply the bottom by 2, so multiply the top by 2 as well."
+              ],
+              "reveal": "5 × 2 = 10 and 1 × 2 = 2, so {1/5} = {2/10}."
+            },
+            {
+              "input": "fraction",
+              "method": 2,
+              "kicker": "Add the tops",
+              "prompt": "Add the fractions.",
+              "prefix": "{3/10} + {2/10} =",
+              "answers": [ { "top": 5, "bottom": 10 } ],
+              "record": "{3/10} + {2/10} = {5/10}",
+              "correct": "Yes: 3 + 2 = 5 on top, and the bottom stays 10.",
+              "wrong": [
+                { "top": 5, "bottom": 20, "say": "We only add the tops. The bottom stays 10, because the slices are still tenths." }
+              ],
+              "equivalentSay": "That has the right value, but for this line add the tops and keep the bottom (3 + 2 on top, 10 on the bottom). You'll simplify in the next step.",
+              "wrongDefault": "Add the two tops, and keep the bottom the same.",
+              "hints": [
+                "The bottoms match, so just add the two tops.",
+                "3 + 2 = ? Then keep the bottom as 10."
+              ],
+              "reveal": "3 + 2 = 5, and the bottom stays 10. So the sum is {5/10}."
+            },
+            {
+              "input": "fraction",
+              "method": 3,
+              "kicker": "Simplify",
+              "prompt": "Simplify {5/10} as far as you can.",
+              "prefix": "{5/10} =",
+              "answers": [ { "top": 1, "bottom": 2 } ],
+              "record": "{5/10} = {1/2}",
+              "correct": "Yes! Divide the top and bottom by 5: {5/10} = {1/2}. Nothing else goes into both 1 and 2, so we're done.",
+              "wrong": [
+                { "top": 5, "bottom": 10, "say": "That's the same fraction we started with. Look for a number that goes into both 5 and 10." }
+              ],
+              "equivalentSay": "That has the right value, but it can be simplified even further. Is there a bigger number that goes into both the top and the bottom?",
+              "wrongDefault": "Look for a number that goes into both the top and the bottom.",
+              "hints": [
+                "What's the biggest number that goes into both 5 and 10?",
+                "5 goes into 5 (once) and into 10 (twice). Divide the top and the bottom by 5."
+              ],
+              "reveal": "5 ÷ 5 = 1 and 10 ÷ 5 = 2, so {5/10} = {1/2}. Nothing else goes into both 1 and 2, so we're done."
+            }
+          ],
+          "outro": "That's the whole method, all by yourself: {3/10} + {1/5} = {1/2}."
+        },
+
+        {
+          "problem": "{2/5} + {1/2}",
+          "steps": [
+            {
+              "input": "number",
+              "method": 0,
+              "kicker": "Find the LCD",
+              "prompt": "Find a common denominator.",
+              "answers": [10],
+              "record": "LCD = 10",
+              "correct": "Right. 10 is the smallest number that both 5 and 2 go into.",
+              "wrong": [
+                { "value": 7, "say": "Adding the bottoms (5 + 2) doesn't work. We need a number that both 5 and 2 go into." },
+                { "multipleOf": 10, "say": "Both bottoms go into that number, so it works. But there's a smaller one. Try a smaller number." }
+              ],
+              "wrongDefault": "Both 5 and 2 need to go into the number you pick.",
+              "hints": [
+                "Write the multiples of 5 (5, 10, 15...) and the multiples of 2 (2, 4, 6, 8, 10...). Which is the first number in both lists?",
+                "Look for the first number that appears in both lists."
+              ],
+              "reveal": "The multiples of 5 are 5, 10... and the multiples of 2 are 2, 4, 6, 8, 10... The first match is 10."
+            },
+            {
+              "input": "fraction",
+              "method": 1,
+              "kicker": "Common denominator: 10",
+              "prompt": "Rewrite {2/5} using your common denominator.",
+              "prefix": "=",
+              "answers": [ { "top": 4, "bottom": 10 } ],
+              "record": "{2/5} = {4/10}",
+              "correct": "Right. 5 × 2 = 10 and 2 × 2 = 4, so {2/5} = {4/10}.",
+              "wrong": [
+                { "top": 2, "bottom": 10, "say": "The bottom was multiplied by 2, but the top needs the same treatment. Otherwise the value changes." }
+              ],
+              "equivalentSay": "That has the same value as {2/5}, but we need the bottom to be 10.",
+              "wrongDefault": "What do you multiply 5 by to get 10? Do the same to the top.",
+              "hints": [
+                "What do you multiply 5 by to get 10?",
+                "Multiply the bottom by 2, so multiply the top by 2 as well. What's 2 × 2?"
+              ],
+              "reveal": "5 × 2 = 10 and 2 × 2 = 4, so {2/5} = {4/10}."
+            },
+            {
+              "input": "fraction",
+              "method": 1,
+              "kicker": "Common denominator: 10",
+              "prompt": "Rewrite {1/2} using your common denominator.",
+              "prefix": "=",
+              "answers": [ { "top": 5, "bottom": 10 } ],
+              "record": "{1/2} = {5/10}",
+              "correct": "Right. 2 × 5 = 10 and 1 × 5 = 5, so {1/2} = {5/10}.",
+              "wrong": [
+                { "top": 1, "bottom": 10, "say": "The bottom was multiplied by 5, but the top needs the same treatment. Otherwise the value changes." }
+              ],
+              "equivalentSay": "That has the same value as {1/2}, but we need the bottom to be 10.",
+              "wrongDefault": "What do you multiply 2 by to get 10? Do the same to the top.",
+              "hints": [
+                "What do you multiply 2 by to get 10?",
+                "Multiply the bottom by 5, so multiply the top by 5 as well. What's 1 × 5?"
+              ],
+              "reveal": "2 × 5 = 10 and 1 × 5 = 5, so {1/2} = {5/10}."
+            },
+            {
+              "input": "fraction",
+              "method": 2,
+              "kicker": "Add the tops",
+              "prompt": "Add the fractions.",
+              "prefix": "{4/10} + {5/10} =",
+              "answers": [ { "top": 9, "bottom": 10 } ],
+              "record": "{4/10} + {5/10} = {9/10}",
+              "correct": "Yes: 4 + 5 = 9 on top, and the bottom stays 10.",
+              "wrong": [
+                { "top": 9, "bottom": 20, "say": "We only add the tops. The bottom stays 10, because the slices are still tenths." }
+              ],
+              "equivalentSay": "That has the same value, but add the two tops and keep the bottom as 10.",
+              "wrongDefault": "Add the two tops, and keep the bottom the same.",
+              "hints": [
+                "The bottoms match, so just add the two tops.",
+                "4 + 5 = ? Then keep the bottom as 10."
+              ],
+              "reveal": "4 + 5 = 9, and the bottom stays 10. So the answer is {9/10}."
+            }
+          ],
+          "outro": "{9/10} can't be simplified, because 9 and 10 share no common factor. So {2/5} + {1/2} = {9/10}."
+        }
+      ]
+    },
+
+    "finish": {
+      "title": "Lesson complete",
+      "text": "You can now add fractions with different bottoms.",
+      "recap": [
+        "Find a common denominator.",
+        "Rewrite both fractions.",
+        "Add the tops and keep the bottom.",
+        "Simplify if you can."
+      ],
+      "say": "Nice work. Whenever the bottoms don't match, make them match first.",
+      "restart": "Start again",
+      "topics": "Back to topics"
+    }
+  }
+}

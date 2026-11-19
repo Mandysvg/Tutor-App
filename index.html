@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d4025">
+  <title>Koala's Fraction Tutor</title>
+  <link rel="icon" href="koala.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top" id="top">
+      <button type="button" class="pill" id="backBtn" data-act="back">← Back</button>
+      <span class="stagelabel" id="stageLabel"></span>
+      <button type="button" class="pill" id="voiceBtn" data-act="voice" aria-pressed="false">Voice off</button>
+    </header>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <main id="body" class="body" aria-live="off"></main>
+  </div>
+  <noscript><p style="padding:24px;color:#f8f1e4">This tutor needs JavaScript to run.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
