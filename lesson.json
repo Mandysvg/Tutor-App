@@ -88,13 +88,13 @@
                 "correct": "Yes! 2 shaded parts out of 5 equal parts: {2/5}.",
                 "wrong": [
                   { "top": 5, "bottom": 2, "say": "Right numbers, wrong way round. The top counts the shaded parts and the bottom counts all the parts." },
-                  { "top": 3, "bottom": 5, "say": "3 is how many parts are NOT shaded. The top number counts the shaded ones (the ones with a dot)." },
+                  { "top": 3, "bottom": 5, "say": "3 is how many parts are NOT shaded. The top number counts the shaded ones (the blue ones)." },
                   { "top": 2, "bottom": 3, "say": "The bottom counts all the equal parts, shaded and not shaded together." }
                 ],
                 "wrongDefault": "Count every part for the bottom, then only the shaded parts for the top.",
                 "hints": [
                   "Count every part in the circle first. That number goes on the bottom.",
-                  "Now count only the shaded parts (the ones with a dot). That number goes on the top."
+                  "Now count only the shaded parts (the blue ones). That number goes on the top."
                 ],
                 "reveal": "There are 5 equal parts and 2 of them are shaded, so it's {2/5}."
               }
@@ -147,7 +147,7 @@
           { "label": "Yes", "say": "Great, let's carry on." },
           {
             "label": "No",
-            "say": "No problem. The LCD is the lowest number you can find that is still a multiple of both bottoms. For 2 and 3 it's 6, because 6 is the first number in both times tables.",
+            "say": "No problem. Here's the idea, one step at a time.",
             "reveal": [
               { "text": "LCD stands for lowest common denominator. It's the least common multiple (LCM) of the bottom numbers: the smallest number that both of them go into." },
               { "text": "Example: the bottoms are 2 and 3." },

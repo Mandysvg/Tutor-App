@@ -33,7 +33,7 @@ button{font-family:inherit;color:inherit}
 
 /* tutor */
 .tutor{display:flex;align-items:center;gap:10px}
-.avatar{width:56px;height:56px;border-radius:50%;flex:none;object-fit:cover;background:#8a5a36}
+.avatar{width:56px;height:56px;border-radius:50%;flex:none;object-fit:contain;object-position:center bottom;background:#8a5a36}
 .avatar.big{width:170px;height:170px;margin-bottom:12px}
 .bubble{background:var(--panel);border-radius:18px;padding:11px 16px;line-height:1.4;font-size:1rem;animation:pop .28s ease-out;min-height:44px;display:flex;align-items:center}
 .bubble.good{background:var(--green);color:var(--ink);font-weight:700}
@@ -96,6 +96,7 @@ mark.pt{background:transparent;color:inherit}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;user-select:none;-webkit-user-select:none}
 .key{min-height:46px;border-radius:14px;border:1.5px solid var(--edge);background:var(--panel);font-weight:800;font-size:1.25rem;cursor:pointer;padding:0 4px}
 .key.fn{font-size:.98rem}
+.key.sym{font-size:1.6rem}
 .key.wide2{grid-column:span 2}
 .key:active:not(:disabled){transform:scale(.97);background:var(--panel2)}
 .key:disabled{opacity:.4;cursor:not-allowed}
@@ -136,13 +137,13 @@ mark.pt{background:transparent;color:inherit}
 /* laptop: tutor sits on the left, work on the right */
 @media (min-width:900px){
   #app{max-width:1080px;padding-top:20px;padding-bottom:24px}
-  .body{display:grid;grid-template-columns:330px 1fr;grid-template-rows:1fr auto auto;gap:14px 44px;
-    grid-template-areas:"tutor stage" "tutor keys" "tutor actions"}
+  .body{display:grid;grid-template-columns:330px 1fr;grid-template-rows:minmax(0,auto) auto auto minmax(0,1fr);gap:14px 44px;
+    grid-template-areas:"tutor stage" "tutor keys" "tutor actions" "tutor ."}
   .stage{grid-area:stage;padding-right:6px}
   .keys{grid-area:keys;width:100%;max-width:470px;justify-self:center}
   .actions{grid-area:actions;width:100%;max-width:470px;justify-self:center}
   .tutor{grid-area:tutor;flex-direction:column;align-items:flex-start;gap:16px;align-self:start;margin-top:10px}
-  .avatar{width:118px;height:118px}
+  .avatar{width:130px;height:130px}
   .bubble{font-size:1.08rem;padding:14px 18px;width:100%}
   .methodlist{display:block;list-style:none;margin:14px 0 0;padding:0;width:100%}
   .methodlist .ml{font-size:.75rem;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}

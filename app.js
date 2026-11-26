@@ -61,8 +61,7 @@ function pieSvg(parts, shaded) {
     const [x0, y0] = pt(a0, r), [x1, y1] = pt(a1, r);
     const on = k < shaded;
     out += `<path d="M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" ` +
-           `fill="${on ? '#a9cc8a' : '#f8f1e4'}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
-    if (on) { const [dx, dy] = pt((a0 + a1) / 2, r * 0.62); out += `<circle cx="${dx.toFixed(2)}" cy="${dy.toFixed(2)}" r="3.6" fill="${ink}"/>`; }
+           `fill="${on ? '#2fa8ff' : '#f8f1e4'}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
   }
   return `<svg viewBox="0 0 100 100" role="img" aria-label="Circle cut into ${parts} equal parts, ${shaded} shaded">${out}</svg>`;
 }
@@ -107,16 +106,17 @@ function methodListHtml(idx) {
   return `<ol class="methodlist" aria-label="${esc(L.ui.methodTitle)}"><li class="ml">${esc(L.ui.methodTitle)}</li>` +
     L.lesson.methodNames.map((n, k) => `<li class="m${k === idx ? ' cur' : ''}"${k === idx ? ' aria-current="step"' : ''}><b>${k + 1}</b>${esc(n)}</li>`).join('') + '</ol>';
 }
-function frame({ cls = '', stage = '', say = '', kind = '', keys = '', actions = '', tutor = true, method }) {
+function frame({ cls = '', stage = '', say = '', kind = '', keys = '', actions = '', tutor = true, method, read = '' }) {
   const body = $('#body');
   body.className = 'body ' + cls;
-  S.lastSay = say;
+  const spoken = [read, say].filter(Boolean).join('. ');
+  S.lastSay = spoken;
   body.innerHTML =
     `<section class="stage" id="stage">${stage}</section>` +
     (tutor ? `<div class="tutor" id="tutor"><img class="avatar" src="koala.png" alt="${esc(L.ui.tutorName)}, your tutor" width="56" height="56">` +
              `<div class="bubble ${kind}" id="bubble" role="status">${say ? bubbleInner(say, kind) : ''}</div>${methodListHtml(method)}</div>` : '') +
     keys + `<div class="actions" id="actions">${actions}</div>`;
-  speak(say);
+  speak(spoken);
 }
 const btn = (label, act, o = {}) =>
   `<button type="button" class="btn ${o.cls || 'primary'}" data-act="${act}"${o.i !== undefined ? ` data-i="${o.i}"` : ''}${o.dis ? ' disabled' : ''}${o.pressed !== undefined ? ` aria-pressed="${o.pressed}"` : ''}>${label}</button>`;
@@ -166,8 +166,10 @@ R.info = sc => {
   if (s.b === undefined) s.b = d.reveal ? 0 : d.blocks.length - 1;
   const shown = d.blocks.slice(0, s.b + 1);
   const html = shown.map(b => b.math ? `<div class="mathcard">${M(b.math)}</div>` : `<div class="card">${M(b.text)}</div>`).join('');
+  const blockText = b => b.math || b.text;
   frame({
     cls: '',
+    read: (d.reveal ? [shown[s.b]] : shown).map(blockText).join('. '),
     stage: `<h2 class="title">${M(d.title)}</h2>${diagramHtml(d.diagram)}${html}`,
     say: shown[s.b].say || d.say || '',
     actions: btn(esc(L.ui.next), 'next') + `<div class="row"><button type="button" class="link" data-act="skip">${esc(L.ui.skip)}</button></div>`
@@ -180,6 +182,7 @@ R.method = sc => {
   if (s.k === undefined) s.k = 0;
   const items = d.items.slice(0, s.k).map((it, k) => `<div class="step${k === s.k - 1 ? ' now' : ''}">${M(it.text)}</div>`).join('');
   frame({
+    read: s.k === 0 ? d.intro : d.items[s.k - 1].text,
     stage: `<h2 class="title">${M(d.title)}</h2><p class="introline">${M(d.intro)}</p>${items}`,
     say: s.k === 0 ? d.say : d.items[s.k - 1].say,
     actions: btn(esc(L.ui.next), 'next') + `<div class="row"><button type="button" class="link" data-act="skip">${esc(L.ui.skip)}</button></div>`
@@ -193,6 +196,7 @@ R.choice = sc => {
   const opt = s.c === null ? null : d.options[s.c];
   const reveal = opt && opt.reveal ? opt.reveal.map(b => b.math ? `<div class="mathcard">${M(b.math)}</div>` : `<div class="card">${M(b.text)}</div>`).join('') : '';
   frame({
+    read: opt ? (opt.reveal || []).map(b => b.math || b.text).join('. ') : d.title,
     stage: `<h2 class="title">${M(d.title)}</h2>${reveal}`,
     say: opt ? opt.say : d.say,
     actions: `<div class="row yn">${d.options.map((o, k) => btn(esc(o.label), 'choose', { i: k, cls: 'ghost', pressed: s.c === k })).join('')}</div>` +
@@ -216,6 +220,7 @@ R.watch = sc => {
   }
   const yn = line.ask ? `<div class="row yn">${line.ask.options.map((o, k) => btn(esc(o.label), 'ask', { i: k, cls: 'ghost', pressed: s.ans === k })).join('')}</div>` : '';
   frame({
+    read: line.math + (line.detail ? '. ' + line.detail : ''),
     stage: `<h2 class="title">${M(d.title)}</h2><ol class="lines">${lis}</ol>`,
     say, kind, method: line.method !== undefined ? line.method : -1,
     actions: yn + `<div class="row">${btn(esc(L.ui.previousLine), 'prevline', { cls: 'ghost', dis: s.l === 0 })}` +
@@ -246,11 +251,11 @@ function entryInner(step, s) {
   return prefix + `<span class="fracin">${box('top')}<span class="bar"></span>${box('bottom')}</span>`;
 }
 function keypadHtml() {
-  const k = (label, key, extra = '') => `<button type="button" class="key ${extra}" data-act="key" data-k="${key}">${label}</button>`;
+  const k = (label, key, extra = '', aria = '') => `<button type="button" class="key ${extra}" data-act="key" data-k="${key}"${aria ? ` aria-label="${aria}"` : ''}>${label}</button>`;
   return `<div class="keys" id="keys" role="group" aria-label="Number keypad">` +
-    k('1', '1') + k('2', '2') + k('3', '3') + k('⌫ Delete', 'del', 'fn') +
-    k('4', '4') + k('5', '5') + k('6', '6') + k('↑ Top', 'top', 'fn') +
-    k('7', '7') + k('8', '8') + k('9', '9') + k('↓ Bottom', 'bottom', 'fn') +
+    k('1', '1') + k('2', '2') + k('3', '3') + k('⌫', 'del', 'sym', 'Delete') +
+    k('4', '4') + k('5', '5') + k('6', '6') + k('↑', 'top', 'sym', 'Top box') +
+    k('7', '7') + k('8', '8') + k('9', '9') + k('↓', 'bottom', 'sym', 'Bottom box') +
     '<span></span>' + k('0', '0') + k('→ Next box', 'next', 'fn wide2') + '</div>';
 }
 function paintEntry() {
@@ -303,6 +308,7 @@ R.work = sc => {
     (done ? btn(esc(L.ui.continue), 'cont') : btn(esc(L.ui.check), 'check')) + '</div>';
 
   frame({
+    read: [d.title && s.i === 0 && s.p === 0 && !s.records.length ? d.title : '', prob.problem && s.i === 0 ? L.ui.workOut + ' ' + prob.problem : '', step.prompt].filter(Boolean).join('. '),
     stage, say: s.say || L.ui.quiet, kind: s.kind, keys: keypadHtml(), actions,
     method: step.method !== undefined ? step.method : undefined
   });
@@ -392,6 +398,7 @@ R.finish = sc => {
   frame({
     cls: 'center',
     stage: `<h2 class="q">${esc(d.title)}</h2><p class="finish-msg">${esc(d.text)}</p><ol class="recap">${d.recap.map(r => `<li>${M(r)}</li>`).join('')}</ol>`,
+    read: d.title + '. ' + d.text + ' ' + d.recap.join(' '),
     say: d.say,
     actions: btn(esc(d.restart), 'restart') + btn(esc(d.topics), 'topics', { cls: 'ghost' })
   });
